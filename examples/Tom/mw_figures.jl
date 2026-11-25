@@ -531,22 +531,10 @@ fig = Figure(resolution = (1920, 1080))
     linkxaxes!(ax1, axτ1)
     linkyaxes!(ax1, axτ1)
 
-    # New minimal x-axis separator
-    ax_sep = Axis(fig[2, 1], 
-        xlabel="Inspection Dates", xticks=(inspection_dates[I], [L"t_{1, 1}", L"t_{1, 2}", L"t_{1, 3}", L"t_{2, 1}", L"t_{4, 1}", L"t_{5, 1}", L"t_{5, 2}", L"t_{5, 3}"]), xticklabelsize=lbsize, xlabelsize=lbsize2,
-        yticks=([], []), yticklabelsvisible=false, ygridvisible=false, xgridvisible=false,
-        height=80)  # Small height for separator
-    hidespines!(ax_sep, :l, :r, :t)
-    ax_sep.yautolimitmargin = (0, 0)
-    linkxaxes!(ax1, ax_sep)
-
     # Axis definition for the second figure (now in row 3)
-    ax2 = Axis(fig[3, 1], xticks=(inspection_dates[I_ind2], [L"t_{\nu_1^{(2)}, \phi_{1, 1}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 2}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 3}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 1}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 2}^{(2)}}"]), ylabel = L"\textrm{Indicator } (2): ARD_\infty", ylabelsize=lbsize2, xgridvisible=false, xticklabelsize=lbsize, ygridvisible=false)
+    ax2 = Axis(fig[2, 1], xticks=(inspection_dates[I_ind2], [L"t_{\nu_1^{(2)}, \phi_{1, 1}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 2}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 3}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 1}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 2}^{(2)}}"]), ylabel = L"\textrm{Indicator } (2): ARD_\infty", ylabelsize=lbsize2, xgridvisible=false, xticklabelsize=lbsize, ygridvisible=false)
     linkxaxes!(ax1, ax2)
     linkyaxes!(ax1, ax2)
-    
-    # Set row height for separator
-    rowsize!(fig.layout, 2, Relative(0.08))
 
     # Main Wiener process trajectory
     ind1 = lines!(ax1, inspection_dates, Y1, color=:blue, linewidth=ind_size)
@@ -601,22 +589,10 @@ fig = Figure(resolution = (1920, 1080))
     linkxaxes!(ax1, axτ1)
     linkyaxes!(ax1, axτ1)
 
-    # New minimal x-axis separator
-    ax_sep = Axis(fig[2, 1], 
-        xlabel="Inspection Dates", xticks=(inspection_dates[I], [L"t_{1, 1}", L"t_{1, 2}", L"t_{1, 3}", L"t_{2, 1}", L"t_{4, 1}", L"t_{5, 1}", L"t_{5, 2}", L"t_{5, 3}"]), xticklabelsize=lbsize, xlabelsize=lbsize2,
-        yticks=([], []), yticklabelsvisible=false, ygridvisible=false, xgridvisible=false,
-        height=80)  # Small height for separator
-    hidespines!(ax_sep, :l, :r, :t)
-    ax_sep.yautolimitmargin = (0, 0)
-    linkxaxes!(ax1, ax_sep)
-
     # Axis definition for the second figure (now in row 3)
-    ax2 = Axis(fig[3, 1], xticks=(inspection_dates[I_ind2], [L"t_{\nu_1^{(2)}, \phi_{1, 1}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 2}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 3}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 1}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 2}^{(2)}}"]), ylabel = L"\textrm{Indicator } (2): ARD_\infty", ylabelsize=lbsize2, xgridvisible=false, xticklabelsize=lbsize, ygridvisible=false)
+    ax2 = Axis(fig[2, 1], xticks=(inspection_dates[I_ind2], [L"t_{\nu_1^{(2)}, \phi_{1, 1}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 2}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 3}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 1}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 2}^{(2)}}"]), ylabel = L"\textrm{Indicator } (2): ARD_\infty", ylabelsize=lbsize2, xgridvisible=false, xticklabelsize=lbsize, ygridvisible=false)
     linkxaxes!(ax1, ax2)
     linkyaxes!(ax1, ax2)
-    
-    # Set row height for separator
-    rowsize!(fig.layout, 2, Relative(0.08))
 
     # Main Wiener process trajectory
     ind1 = lines!(ax1, inspection_dates, Y1, color=:blue, linewidth=ind_size)
@@ -646,25 +622,25 @@ fig = Figure(resolution = (1920, 1080))
     # axislegend(ax2, merge = true, [maint_type1, maint_type2, maint_type3], [L"\rho_1^{(2)} =0.2", L"\rho_2^{(2)} =0.5", L"\rho_3^{(2)} = 0.9"], position = :lt, labelsize=lbsize2)
 
     # virtual increments for the sole last observations of the first characteristic
-    ps1=Point2f.([(t, 0) for t in vcat(0., inspection_dates[I_ind1[2:end]])])
-    text_obs_var = [L"Z_1^{(1)}", L"Z_2^{(1)}", L"Z_3^{(1)}", L"\Delta Y_{4, 2}^{(1)}"]
+    ps1=Point2f.([(t, 20) for t in vcat(0., inspection_dates[I_ind1[2:end]])])
+    text_obs_var = [L"Z_1^{(1)}", L"Z_2^{(1)}", L"Z_3^{(1)}", L"\Delta Y_{4, 1}^{(1)}"]
     for i in 1:length(ps1)-1
         arrows2d!(ax1, ps1[i], ps1[i+1],
         argmode = :endpoint,
         tail = Point2f[(0, 0), (1, -0.5), (1, 0.5)], taillength = 8
         )
-        text!(ax1, (ps1[i][1] + ps1[i+1][1]) / 2 - .5, 0., text=text_obs_var[i], color=:black, fontsize=lbsize - 5)
+        text!(ax1, (ps1[i][1] + ps1[i+1][1]) / 2 - .5, 20, text=text_obs_var[i], color=:black, fontsize=lbsize)
     end
 
     # virtual increments for the sole last observations of the second characteristic
-    ps2=Point2f.([(t, 0) for t in vcat(0., inspection_dates[I_ind2[2:end]])])
-    text_obs_var = [L"\Delta Y_{1, 2}^{(2)}", L"\Delta Y_{1, 3}^{(2)}", L"Z_1^{(2)}", L"\Delta Y_{2, 2}^{(2)}"]
+    ps2=Point2f.([(t, 20) for t in vcat(0., inspection_dates[I_ind2[2:end]])])
+    text_obs_var = [L"\Delta Y_{1, 1}^{(2)}", L"\Delta Y_{1, 2}^{(2)}", L"Z_1^{(2)}", L"\Delta Y_{2, 1}^{(2)}"]
     for i in 1:length(ps2)-1
         arrows2d!(ax2, ps2[i], ps2[i+1],
         argmode = :endpoint,
         tail = Point2f[(0, 0), (1, -0.5), (1, 0.5)], taillength = 8
         )
-        text!(ax2, (ps2[i][1] + ps2[i+1][1]) / 2 - .5, 0., text=text_obs_var[i], color=:black, fontsize=lbsize - 5)
+        text!(ax2, (ps2[i][1] + ps2[i+1][1]) / 2 - .5, 20, text=text_obs_var[i], color=:black, fontsize=lbsize)
     end
 
     # Display and save the figure
@@ -704,18 +680,30 @@ I
 fig = Figure(resolution = (1920, 1080))
 
     # Axis definition for the first figure
-    ax1 = Axis(fig[1, 1],
-        xticks=(inspection_dates[I_ind1], [L"t_{\nu_1^{(1)}, \phi_{1, 1}^{(1)}}", L"t_{\nu_2^{(1)}, \phi_{2, 1}^{(1)}}", L"t_{\nu_3^{(1)}, \phi_{3, 1}^{(1)}}", L"t_{\nu_4^{(1)}, \phi_{4, 1}^{(1)}}", L"t_{\nu_4^{(1)}, \phi_{4, 2}^{(1)}}"]), xgridvisible=false, xticklabelsize=lbsize,
-        ylabel = L"(1)", ygridvisible=false, ylabelsize=lbsize2)
+    ax1 = Axis(fig[1, 1]
+            #, xticks=(inspection_dates[I_ind1], [L"t_{\nu_1^{(1)}, \phi_{1, 1}^{(1)}}", L"t_{\nu_2^{(1)}, \phi_{2, 1}^{(1)}}", L"t_{\nu_3^{(1)}, \phi_{3, 1}^{(1)}}", L"t_{\nu_4^{(1)}, \phi_{4, 1}^{(1)}}", L"t_{\nu_4^{(1)}, \phi_{4, 2}^{(1)}}"])
+            , xticks=([], [])
+            , xgridvisible=false
+            , xticklabelsize=lbsize
+            , ylabel = L"(1)"
+            , ygridvisible=false
+            , ylabelsize=lbsize2
+            )
     axτ1 = Axis(fig[1, 1], 
         xaxisposition=:top, xlabel="Maintenance Dates", xticks=(τ, [L"\tau_{%$i}" for i in eachindex(τ)]), xgridvisible=false, xticklabelsize=lbsize, xlabelsize=lbsize2,
         yticks=([], []), yticklabelsvisible=false, ygridvisible=false)
     linkxaxes!(ax1, axτ1)
     linkyaxes!(ax1, axτ1)
 
-    ax2 = Axis(fig[2, 1],
-        xticks=(inspection_dates[I_ind2], [L"t_{\nu_1^{(2)}, \phi_{1, 1}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 2}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 3}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 1}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 2}^{(2)}}"]), xgridvisible=false, xticklabelsize=lbsize,
-        ylabel = L"(2)", ygridvisible=false, ylabelsize=lbsize2)
+    ax2 = Axis(fig[2, 1]
+            #, xticks=(inspection_dates[I_ind2], [L"t_{\nu_1^{(2)}, \phi_{1, 1}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 2}^{(2)}}", L"t_{\nu_1^{(2)}, \phi_{1, 3}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 1}^{(2)}}", L"t_{\nu_2^{(2)}, \phi_{2, 2}^{(2)}}"])
+            , xticks=([], [])
+            , xgridvisible=false
+            , xticklabelsize=lbsize
+            , ylabel = L"(2)"
+            , ygridvisible=false
+            , ylabelsize=lbsize2
+            )
     linkxaxes!(ax1, ax2)
     linkyaxes!(ax1, ax2)
 
@@ -766,7 +754,7 @@ fig = Figure(resolution = (1920, 1080))
 
     #all virtual increments
     ps1=Point2f.([(t, 20) for t in vcat(0., inspection_dates[I_ind1[2:end]])])
-    text_obs_var = [L"Z_1^{(1)}", L"Z_2^{(1)}", L"Z_3^{(1)}", L"\Delta Y_{4, 2}^{(1)}"]
+    text_obs_var = [L"Z_1^{(1)}", L"Z_2^{(1)}", L"Z_3^{(1)}", L"\Delta Y_{4, 1}^{(1)}"]
     for i in 1:length(ps1)-1
         arrows2d!(ax1, ps1[i], ps1[i+1],
         argmode = :endpoint,
@@ -777,7 +765,7 @@ fig = Figure(resolution = (1920, 1080))
 
     # virtual increments for the sole last observations of the second characteristic
     ps2=Point2f.([(t, 20) for t in vcat(0., inspection_dates[I_ind2[2:end]])])
-    text_obs_var = [L"\Delta Y_{1, 2}^{(2)}", L"\Delta Y_{1, 3}^{(2)}", L"Z_1^{(2)}", L"\Delta Y_{2, 2}^{(2)}"]
+    text_obs_var = [L"\Delta Y_{1, 1}^{(2)}", L"\Delta Y_{1, 2}^{(2)}", L"Z_1^{(2)}", L"\Delta Y_{2, 1}^{(2)}"]
     for i in 1:length(ps2)-1
         arrows2d!(ax2, ps2[i], ps2[i+1],
         argmode = :endpoint,
@@ -788,7 +776,7 @@ fig = Figure(resolution = (1920, 1080))
 
     # virtual increments for the sole last observations of the second characteristic
     ps3=Point2f.([(t, 13) for t in sort(vcat(inspection_dates[I], τ))])
-    text_virtual_var = [L"\Delta X_{1, 1}^{(1)}", L"\Delta X_{1, 2}^{(1)}", L"\Delta X_{1, 3}^{(1)}", L"\Delta X_{2, 1}^{(1)}", L"\Delta X_{2, 2}^{(1)}", L"\Delta X_{3, 1}^{(1)}", L"\Delta X_{4, 1}^{(1)}", L"\Delta X_{4, 2}^{(1)}", L"\Delta X_{5, 1}^{(1)}", L"\Delta X_{5, 2}^{(1)}", L"\Delta X_{5, 3}^{(1)}"]
+    text_virtual_var = [L"\Delta X_{1, 1}", L"\Delta X_{1, 2}", L"\Delta X_{1, 3}", L"\Delta X_{2, 1}", L"\Delta X_{2, 2}", L"\Delta X_{3, 1}", L"\Delta X_{4, 1}", L"\Delta X_{4, 2}", L"\Delta X_{5, 1}", L"\Delta X_{5, 2}", L"\Delta X_{5, 3}"]
     for i in 1:length(ps3)-1
         arrows2d!(ax3, ps3[i], ps3[i+1],
         argmode = :endpoint,
@@ -800,6 +788,56 @@ fig = Figure(resolution = (1920, 1080))
     # Display and save the figure
     display(fig)
     save("/Users/berger/Documents/latex/pics/mw_Laurent_figure_redo.png", fig)
+
+
+
+fig = Figure(resolution = (1920, 1080))
+
+    axτ1 = Axis(fig[1, 1], 
+        xaxisposition=:top, xlabel="Maintenance Dates", xticks=(τ, [L"\tau_{%$i}" for i in eachindex(τ)]), xgridvisible=false, xticklabelsize=lbsize, xlabelsize=lbsize2,
+        yticks=([], []), yticklabelsvisible=false, ygridvisible=false)
+    linkxaxes!(ax3, axτ1)
+    linkyaxes!(ax3, axτ1)
+
+    # Axis definition for the second figure (now in row 3)
+    ax3 = Axis(fig[1, 1],
+        xlabel="Inspection Dates", xticks=(inspection_dates[I], [L"t_{1, 1}", L"t_{1, 2}", L"t_{1, 3}", L"t_{2, 1}", L"t_{4, 1}", L"t_{5, 1}", L"t_{5, 2}", L"t_{5, 3}"]), xticklabelsize=lbsize, xlabelsize=lbsize2,
+        ylabel = L"(1) \& (2)", ygridvisible=false, ylabelsize=lbsize2)
+
+    # Maintenance dates illustration with dashed colored vertical lines
+    maint_type1 = vlines!(ax3, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=maint_vsize)
+    maint_type2 = vlines!(ax3, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=maint_vsize)
+    maint_type3 = vlines!(ax3, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=maint_vsize)
+        # Main Wiener process trajectory
+    ind1 = lines!(ax3, inspection_dates, X[:ind1], color=:blue, linewidth=ind_size)
+    ind2 = lines!(ax3, inspection_dates, X[:ind2], color=:red, linewidth=ind_size)
+
+    # Add observation points with red color and bigger markersize
+    observations_ind1 = scatter!(ax3, inspection_dates[vcat(I, nearest_time(τ, inspection_dates))], X[:ind1][vcat(I, nearest_time(τ, inspection_dates))], color=:black, marker=:star6, markersize=20.)
+    observations_ind1 = scatter!(ax3, inspection_dates[vcat(I, nearest_time(τ, inspection_dates))], X[:ind2][vcat(I, nearest_time(τ, inspection_dates))], color=:black, marker=:star6,markersize=20.)
+    vlines!(ax1, inspection_dates[I], color=:grey, linestyle=:dash, linewidth=1., alpha=0.8)
+
+    # virtual increments for the sole last observations of the second characteristic
+    ps3=Point2f.([(t, 13) for t in sort(vcat(inspection_dates[I], τ))])
+    text_virtual_var = [L"\Delta X_{1, 1}", L"\Delta X_{1, 2}", L"\Delta X_{1, 3}", L"\Delta X_{2, 1}", L"\Delta X_{2, 2}", L"\Delta X_{3, 1}", L"\Delta X_{4, 1}", L"\Delta X_{4, 2}", L"\Delta X_{5, 1}", L"\Delta X_{5, 2}", L"\Delta X_{5, 3}"]
+    for i in 1:length(ps3)-1
+        arrows2d!(ax3, ps3[i], ps3[i+1],
+        argmode = :endpoint,
+        tail = Point2f[(0, 0), (1, -0.5), (1, 0.5)], taillength = 8
+        )
+        text!(ax3, (ps3[i][1] + ps3[i+1][1]) / 2 - .5, ps3[i][2], text=text_virtual_var[i], color=:black, fontsize=lbsize)
+    end
+
+    # Display and save the figure
+    display(fig)
+    save("/Users/berger/Documents/latex/pics/mw_Laurent_figure_redo_only_underlying.png", fig)
+
+
+
+
+
+
+
 
 
 
@@ -824,6 +862,11 @@ fig = Figure(resolution = (1920, 1080))
         )
         text!(ax2, (ps2[i][1] + ps2[i+1][1]) / 2 - .5, 0., text=text_obs_var[i], color=:black, fontsize=lbsize - 5)
     end
+
+
+
+
+
 
 
 

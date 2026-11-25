@@ -1,3 +1,5 @@
+using Latexify
+
 #####FUNCTIONS FOR SIMULATIONS#####
 function tests(wienerARD1::WienerARD1, degradationdata::DegradationData, nb_tests::Int64)#version où il suffit de rentrer une structure de degradationdata et il fera les simulations; approprie pour les structures assymetriques
     mle_tests_drift = Vector{Float64}(undef, nb_tests)

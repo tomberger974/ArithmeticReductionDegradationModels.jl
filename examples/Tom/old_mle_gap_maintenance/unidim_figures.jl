@@ -83,9 +83,9 @@ fig = Figure()
     ARD1_plot = lines!(ax, time, Y1, color=:blue, linewidth=1.)
 
     # Maintenance dates illustration with dashed colored vertical lines
-    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:magenta, linewidth=3.)
-    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:black, linewidth=3.)
-    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=3.)
+    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=3.)
 
     # ARD∞ arrows
     arrows!(ax, (time[nearest_time(τ[2], time) - 10], Y∞[nearest_time(τ[2], time) - 1]), (0., Y∞[nearest_time(τ[2], time)] - Y∞[nearest_time(τ[2], time) - 1]), color = :red)
@@ -138,9 +138,9 @@ fig = Figure()
     lines!(time[[nearest_time(τ[1], time), nearest_time(τ[2], time)]], [Y1[nearest_time(τ[1], time)] for _ in 1:2], linestyle=:dash, color=:grey, alpha=:.5)
 
     # Maintenance dates illustration with dashed colored vertical lines
-    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:magenta, linewidth=3.)
-    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:black, linewidth=3.)
-    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=3.)
+    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=3.)
 
     axislegend(ax, merge = true, [maint_type1, maint_type2, maint_type3], [L"\rho_1 = 0.4", L"\rho_2 = 0.9", L"\rho_3 = 0.6"], position = :lt, labelsize=20.)
     ylims!(0., 25.)
@@ -174,9 +174,9 @@ fig = Figure()
     lines!(time[[1, nearest_time(τ[2], time)]], [0. for _ in 1:2], linestyle=:dash, color=:grey, alpha=:.5)
 
     # Maintenance dates illustration with dashed colored vertical lines
-    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:magenta, linewidth=3.)
-    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:black, linewidth=3.)
-    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=3.)
+    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=3.)
 
     axislegend(ax, merge = true, [maint_type1, maint_type2, maint_type3], [L"\rho_1 = 0.4", L"\rho_2 = 0.9", L"\rho_3 = 0.6"], position = :lt, labelsize=20.)
     ylims!(0., 25.)
@@ -200,9 +200,9 @@ fig = Figure()
     ARD1_degradation_process_plot = lines!(ax, time, Y1, linewidth=1., color=:blue)
 
     # Maintenance dates illustration with dashed colored vertical lines
-    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:magenta, linewidth=3.)
-    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:black, linewidth=3.)
-    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=3.)
+    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=3.)
 
     I = [56, 102, 190, 270, 464, 498]
     observations = scatter!(ax, time[I], Y1[I], color=:black, markersize=13.)
@@ -234,9 +234,9 @@ fig = Figure()
     ARD1_degradation_process_plot = lines!(ax, time, Y1, linewidth=1., color=:blue)
 
     # Maintenance dates illustration with dashed colored vertical lines
-    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:magenta, linewidth=3.)
-    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:black, linewidth=3.)
-    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=3.)
+    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=3.)
 
     I = [56, 102, 190, 270, 464, 498]
     observations = scatter!(ax, time[I], Y1[I], color=:black, markersize=13.)
@@ -260,9 +260,9 @@ fig = Figure()
     ARD1_degradation_process_plot = lines!(ax, time, Y1, linewidth=1., color=:blue)
 
     # Maintenance dates illustration with dashed colored vertical lines
-    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:magenta, linewidth=3.)
-    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:black, linewidth=3.)
-    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type1 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[1]], linestyle=:dash, color=:green, linewidth=3.)
+    maint_type2 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[2]], linestyle=:dash, color=:magenta, linewidth=3.)
+    maint_type3 = vlines!(ax, [τ[i] for i in eachindex(τ) if maintenances[i, "TYPE"] == maint_types[3]], linestyle=:dash, color=:brown, linewidth=3.)
 
     I = [56, 102, 190, 270, 464, 498]
     observations = scatter!(ax, time[I], Y1[I], color=:black, markersize=13.)

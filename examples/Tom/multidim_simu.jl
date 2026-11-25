@@ -38,13 +38,14 @@ maint = degradationdata.maintenances
 
 # Choose a total number of simulations N and a random seed for reproductability
 N = 5000
-nb_seed = 3
-Random.seed!(nb_seed)
 
 
 
 ############## SIMULATIONS ##################
-truc = ARD.tests(true_mvw, degradationdata, N)
+# estimations = ARD.tests(true_mvw, degradationdata, N; n_seed = 3, show_time = true)
+# using JLD2
+# jldsave("multidim_simu1.jld2"; estimations)
+load("multidim_simu1.jld2", "estimations")
 #############################################
 
 
@@ -65,12 +66,11 @@ vec_cov22 = ARD.param.(truc, :covariances, sel = (:ind2, :ind2))
 vec_eff1P = getproperty.(ARD.param.(truc, :efficiencies, sel = (:ind1, "P")), :value)
 vec_eff2P = getproperty.(ARD.param.(truc, :efficiencies, sel = (:ind2, "P")), :value)
 
-sum()
-
 ### BOXPLOTS TO REPRESENT THE ESTIMATIONS
 
 # Drift boxplots
 fig = Figure()
+ARD.boxplot_drift!(fig, truc)
     ax1 = Axis(
         fig[1,1],
         xticklabelsvisible = false,
@@ -83,7 +83,7 @@ fig = Figure()
         xticksvisible = false,
         title = "drift 2"
         )
-    boxplot!(ax1, ones(length(vec_drift1)),vec_drift1)
+    boxplot!(ones(length(vec_drift1)),vec_drift1)
     boxplot!(ax2, ones(length(vec_drift2)),vec_drift2)
     linkyaxes!(ax1, ax2)
     fig

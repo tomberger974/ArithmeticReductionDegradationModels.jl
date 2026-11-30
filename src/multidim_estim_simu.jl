@@ -23,7 +23,7 @@ function boxplot_drift!(fig::Figure, estimations::Vector{MvWienerAR})
     indicators = sort!(collect(keys(estimations[1].drift)), by=string)
 
     # Drift estimations vectors
-    vec_drift = [ARD.param.(estimations, :drift; sel = indicator) for indicator in indicators]
+    vec_drift = [param.(estimations, :drift; sel = indicator) for indicator in indicators]
 
     # Drift boxplots
     drift_axis = Vector{Axis}(undef, length(indicators))
@@ -33,75 +33,62 @@ function boxplot_drift!(fig::Figure, estimations::Vector{MvWienerAR})
             , xticksvisible = false
             , title = String(indicators[i])
             )
-        boxplot!(drift_axis[i], ones(length(vec_drift1)),vec_drift1)
-        i != firstindex(indicators) ? linkyaxes!(drift_axis[i - 1], drift_axis[i]) : nothing
+        boxplot!(drift_axis[i], ones(length(vec_drift[i])), vec_drift[i])
     end
+    linkyaxes!(drift_axis...)
+    
+    return nothing
 end
 
 
-function machin()
-    # Variance and covariance estimations vectors
-    vec_cov11 = ARD.param.(truc, :covariances, sel = (:ind1, :ind1))
-    vec_cov12 = ARD.param.(truc, :covariances, sel = (:ind1, :ind2))
-    vec_cov21 = ARD.param.(truc, :covariances, sel = (:ind2, :ind1))
-    vec_cov22 = ARD.param.(truc, :covariances, sel = (:ind2, :ind2))
+function boxplot_covariance!(fig::Figure, estimations::Vector{MvWienerAR})
+    indicators = sort!(collect(keys(estimations[1].drift)), by=string)
+    covariance_keys = [(ind1, ind2) for ind1 in indicators for ind2 in indicators]
+    
+    # Variance estimations vectors
+    vec_cov = Dict([key => param.(estimations, :covariances, sel = key) for key in covariance_keys])
 
-    # Efficiencies estimations vectors
-    vec_eff1P = getproperty.(ARD.param.(truc, :efficiencies, sel = (:ind1, "P")), :value)
-    vec_eff2P = getproperty.(ARD.param.(truc, :efficiencies, sel = (:ind2, "P")), :value)
+    # Variance boxplots
+    cov_axis = Array{Axis}(undef, length(indicators), length(indicators))
+    for (i, ind1) in enumerate(indicators)
+        for (j, ind2) in enumerate(indicators)
+        cov_axis[i, j] = Axis(fig[i,j]
+            , xticklabelsvisible = false
+            , xticksvisible = false
+            , title = "Cov("*String(ind1)*","*String(ind2)*")"
+            )
+        boxplot!(cov_axis[i, j], ones(length(vec_cov[(ind1, ind2)])), vec_cov[(ind1, ind2)])
+        end
+        linkyaxes!(cov_axis[i, :]...)
+    end
 
+    linkyaxes!(cov_axis[:, 1]...)
 
-    covariance_keys = [(ind1, ind2) for (i, ind1) in enumerate(indicators) for (j, ind2) in enumerate(indicators) if i <= j]
-    efficiency_keys = sort!(collect(keys(mvw.efficiencies)), by=key -> (string(key[1]), string(key[2])))
+    return nothing
+end
 
-    # Covariances boxplots
-    fig = Figure()
-        ax11 = Axis(
-            fig[1,1],
-            xticklabelsvisible = false,
-            xticksvisible = false,
-            title = L"c^{(1, 1)}"
-            )
-        ax12 = Axis(
-            fig[1,2],
-            xticklabelsvisible = false,
-            xticksvisible = false,
-            title = L"c^{(1, 2)} = c^{(2, 1)}"
-            )
-        ax21 = Axis(
-            fig[2,1],
-            xticklabelsvisible = false,
-            xticksvisible = false,
-            title = L"c^{(1, 2)} = c^{(2, 1)}"
-            )
+function boxplot_efficiency!(fig::Figure, estimations::Vector{MvWienerAR})
+    indicators = sort!(collect(keys(estimations[1].drift)), by=string)
+    covariance_keys = [(ind1, ind2) for ind1 in indicators for ind2 in indicators]
+    
+    # Variance estimations vectors
+    vec_cov = Dict([key => param.(estimations, :covariances, sel = key) for key in covariance_keys])
 
-        ax22 = Axis(
-            fig[2,2],
-            xticklabelsvisible = false,
-            xticksvisible = false,
-            title = L"c^{(2, 2)}"
+    # Variance boxplots
+    cov_axis = Array{Axis}(undef, length(indicators), length(indicators))
+    for (i, ind1) in enumerate(indicators)
+        for (j, ind2) in enumerate(indicators)
+        cov_axis[i, j] = Axis(fig[i,j]
+            , xticklabelsvisible = false
+            , xticksvisible = false
+            , title = "Cov("*String(ind1)*","*String(ind2)*")"
             )
-        boxplot!(ax11, ones(length(vec_cov11)),vec_cov11)
-        boxplot!(ax12, ones(length(vec_cov12)),vec_cov12)
-        boxplot!(ax21, ones(length(vec_cov21)),vec_cov21)
-        boxplot!(ax22, ones(length(vec_cov22)),vec_cov22)
-        linkyaxes!(ax11, ax12, ax21, ax22)
+        boxplot!(cov_axis[i, j], ones(length(vec_cov[(ind1, ind2)])), vec_cov[(ind1, ind2)])
+        end
+        linkyaxes!(cov_axis[i, :]...)
+    end
 
-    # Efficiencies boxplots
-    fig = Figure()
-        ax1 = Axis(
-            fig[1,1],
-            xticklabelsvisible = false,
-            xticksvisible = false,
-            title = L"\rho_P^{(1)}"
-            )
-        ax2 = Axis(
-            fig[1,2],
-            xticklabelsvisible = false,
-            xticksvisible = false,
-            title = L"\rho_P^{(2)}"
-            )
-        boxplot!(ax1, ones(length(vec_eff1P)), vec_eff1P)
-        boxplot!(ax2, ones(length(vec_eff2P)), vec_eff2P)
-        linkyaxes!(ax1, ax2)
+    linkyaxes!(cov_axis[:, 1]...)
+
+    return nothing
 end

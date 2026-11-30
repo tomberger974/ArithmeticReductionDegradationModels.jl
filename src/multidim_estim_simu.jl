@@ -68,27 +68,28 @@ function boxplot_covariance!(fig::Figure, estimations::Vector{MvWienerAR})
 end
 
 function boxplot_efficiency!(fig::Figure, estimations::Vector{MvWienerAR})
-    indicators = sort!(collect(keys(estimations[1].drift)), by=string)
-    covariance_keys = [(ind1, ind2) for ind1 in indicators for ind2 in indicators]
-    
+    efficiency_keys = sort!(collect(keys(estimations[1].efficiencies)), by=key -> (string(key[1]), string(key[2])))
+    indicators = unique([key[1] for key in efficiency_keys])
+    maintenance_types = unique([key[2] for key in efficiency_keys])
+
     # Variance estimations vectors
-    vec_cov = Dict([key => param.(estimations, :covariances, sel = key) for key in covariance_keys])
+    vec_eff = Dict([key => getproperty.(param.(estimations, :efficiencies, sel = key), :value) for key in efficiency_keys])
 
     # Variance boxplots
-    cov_axis = Array{Axis}(undef, length(indicators), length(indicators))
-    for (i, ind1) in enumerate(indicators)
-        for (j, ind2) in enumerate(indicators)
-        cov_axis[i, j] = Axis(fig[i,j]
+    eff_axis = Array{Axis}(undef, length(indicators), length(maintenance_types))
+    for (i, ind) in enumerate(indicators)
+        for (j, maint_type) in enumerate(maintenance_types)
+        eff_axis[i, j] = Axis(fig[i,j]
             , xticklabelsvisible = false
             , xticksvisible = false
-            , title = "Cov("*String(ind1)*","*String(ind2)*")"
+            , title = String(ind)*"/"*String(maint_type)
             )
-        boxplot!(cov_axis[i, j], ones(length(vec_cov[(ind1, ind2)])), vec_cov[(ind1, ind2)])
+        boxplot!(eff_axis[i, j], ones(length(vec_eff[(ind, maint_type)])), vec_eff[(ind, maint_type)])
         end
-        linkyaxes!(cov_axis[i, :]...)
+    linkyaxes!(eff_axis[i, :]...)
     end
 
-    linkyaxes!(cov_axis[:, 1]...)
+    linkyaxes!(eff_axis[:, 1]...)
 
     return nothing
 end

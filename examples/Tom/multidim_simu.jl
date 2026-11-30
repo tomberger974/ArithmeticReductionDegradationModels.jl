@@ -43,15 +43,14 @@ N = 5000
 
 ############## SIMULATIONS ##################
 # estimations = ARD.tests(true_mvw, degradationdata, N; n_seed = 3, show_time = true)
-# using JLD2
+using JLD2
 # jldsave("multidim_simu1.jld2"; estimations)
-load("multidim_simu1.jld2", "estimations")
+estimations_simu1 = load("multidim_simu1.jld2", "estimations")
 #############################################
 
 
 
 ### PUT EVERYTHING IN VECTORS FOR THEM TO BE MANIPULATED MORE EASILY ###
-
 # Drift estimations vectors
 vec_drift1 = ARD.param.(truc, :drift; sel = :ind1)
 vec_drift2 = ARD.param.(truc, :drift; sel = :ind2)
@@ -61,6 +60,7 @@ vec_cov11 = ARD.param.(truc, :covariances, sel = (:ind1, :ind1))
 vec_cov12 = ARD.param.(truc, :covariances, sel = (:ind1, :ind2))
 vec_cov21 = ARD.param.(truc, :covariances, sel = (:ind2, :ind1))
 vec_cov22 = ARD.param.(truc, :covariances, sel = (:ind2, :ind2))
+covariance_keys = [(ind1, ind2) for (i, ind1) in enumerate(indicators) for (j, ind2) in enumerate(indicators) if i <= j]
 
 # Efficiencies estimations vectors
 vec_eff1P = getproperty.(ARD.param.(truc, :efficiencies, sel = (:ind1, "P")), :value)
@@ -69,79 +69,19 @@ vec_eff2P = getproperty.(ARD.param.(truc, :efficiencies, sel = (:ind2, "P")), :v
 ### BOXPLOTS TO REPRESENT THE ESTIMATIONS
 
 # Drift boxplots
-fig = Figure()
-ARD.boxplot_drift!(fig, truc)
-    ax1 = Axis(
-        fig[1,1],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = "drift 1"
-        )
-    ax2 = Axis(
-        fig[1,2],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = "drift 2"
-        )
-    boxplot!(ones(length(vec_drift1)),vec_drift1)
-    boxplot!(ax2, ones(length(vec_drift2)),vec_drift2)
-    linkyaxes!(ax1, ax2)
-    fig
-    save("/Users/berger/Documents/latex/pics//multidim_simu1_drift_box.png", fig)
+boxplot_drift_simu1 = Figure()
+ARD.boxplot_drift!(boxplot_drift_simu1, estimations_simu1)
+boxplot_drift_simu1
+save("/Users/berger/Documents/latex/pics//mw_simu1_drift_box.png", fig)
 
+# Covariance boxplots
+boxplot_cov_simu1 = Figure()
+ARD.boxplot_covariance!(boxplot_cov_simu1, estimations_simu1)
+boxplot_cov_simu1
+save("/Users/berger/Documents/latex/pics//mw_simu1_cov_box.png", fig)
 
-
-# Covariances boxplots
-fig = Figure()
-    ax11 = Axis(
-        fig[1,1],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = L"c^{(1, 1)}"
-        )
-    ax12 = Axis(
-        fig[1,2],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = L"c^{(1, 2)} = c^{(2, 1)}"
-        )
-    ax21 = Axis(
-        fig[2,1],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = L"c^{(1, 2)} = c^{(2, 1)}"
-        )
-
-    ax22 = Axis(
-        fig[2,2],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = L"c^{(2, 2)}"
-        )
-    boxplot!(ax11, ones(length(vec_cov11)),vec_cov11)
-    boxplot!(ax12, ones(length(vec_cov12)),vec_cov12)
-    boxplot!(ax21, ones(length(vec_cov21)),vec_cov21)
-    boxplot!(ax22, ones(length(vec_cov22)),vec_cov22)
-    linkyaxes!(ax11, ax12, ax21, ax22)
-    fig
-    save("/Users/berger/Documents/latex/pics//multidim_simu1_cov_box.png", fig)
-
-# Efficiencies boxplots
-fig = Figure()
-    ax1 = Axis(
-        fig[1,1],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = L"\rho_P^{(1)}"
-        )
-    ax2 = Axis(
-        fig[1,2],
-        xticklabelsvisible = false,
-        xticksvisible = false,
-        title = L"\rho_P^{(2)}"
-        )
-    boxplot!(ax1, ones(length(vec_eff1P)), vec_eff1P)
-    boxplot!(ax2, ones(length(vec_eff2P)), vec_eff2P)
-    linkyaxes!(ax1, ax2)
-    fig
-    save("/Users/berger/Documents/latex/pics//multidim_simu1_rho_box.png", fig)
+# Efficiency boxplots
+boxplot_eff_simu1 = Figure()
+ARD.boxplot_efficiency!(boxplot_eff_simu1, estimations_simu1)
+boxplot_eff_simu1
+save("/Users/berger/Documents/latex/pics//mw_simu1_rho_box.png", fig)

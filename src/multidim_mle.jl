@@ -199,9 +199,9 @@ function fit_mle!(degradationdata::DegradationData, mvw::MvWienerAR)
     efficiency_keys = sort!(collect(keys(mvw.efficiencies)), by=key -> (string(key[1]), string(key[2])))
 
     initial = vcat(
-        [mvw.drift[ind] for ind in indicators],
-        [mvw.covariances[key] for key in covariance_keys],
-        [mvw.efficiencies[key].value for key in efficiency_keys]
+        [0. for ind in indicators],
+        [key[1] == key[2] ? 1. : 0. for key in covariance_keys],
+        [.5 for key in efficiency_keys]
     )
 
     drift_end = length(indicators)

@@ -63,8 +63,6 @@ function rand(mvw::MvWienerAR, inspection_dates::Vector{Float64}, maintenances::
 
     # Extract model parameters and data
     ρ = mvw.efficiencies
-
-    # deg = Matrix{Float64}(undef, r, n_deg)
     indicators = collect(keys(mvw.drift))
 
     # Adjust for maintenance effects
@@ -99,10 +97,12 @@ The simulation is done by simulating firstly an unmaintained process with `mw_ra
 function rand(mvw::MvWienerAR, degradationdata::DegradationData)
     
     maintenances = degradationdata.maintenances
-    degradations = degradationdata.degradations
+    degradations = degradationdata.degradations[:, [:DATE, :TYPE, :NB_MAINTENANCES]]
     indicators = collect(keys(mvw.drift))
     r = length(indicators)
 
+    # Unification of all the the dates from degradationdata.degradations into a single time vector
+    # Inspections occuring at the same date as a maintenance action are not taken into account
     inspection_dates = time_subdivisions(degradations, maintenances; inspec_maint = true)
 
     # Degradations with a column VALUE and a column INDICATOR to precise what indicator does the value refers to
@@ -111,13 +111,16 @@ function rand(mvw::MvWienerAR, degradationdata::DegradationData)
     maint_dates = vcat([0.], maintenances.DATE, degradations.DATE[end])
     for i in eachindex(maint_dates)[1:end-1]
         row_after = DataFrame(DATE = [maint_dates[i] for _ in indicators], VALUE = Vector{Float64}(undef, r), TYPE = indicators, NB_MAINTENANCES = [i-1 for _ in 1:r], TRUC = [false for _ in 1:r])
+        
         Ni = length(inspection_dates[i - 1])
         rows_between = DataFrame(DATE = vcat([inspection_dates[i - 1] for _ in indicators]...), VALUE = Vector{Float64}(undef, Ni * r), TYPE = reshape([indicator for _ in inspection_dates[i - 1], indicator in indicators], Ni * r), NB_MAINTENANCES = [i-1 for _ in 1:Ni * r], TRUC = [true for _ in 1:Ni * r])
+        
         if i != eachindex(maint_dates)[end-1]
             row_before = DataFrame(DATE = [maint_dates[i+1] for _ in indicators], VALUE = Vector{Float64}(undef, r), TYPE = indicators, NB_MAINTENANCES = [i-1 for _ in 1:r], TRUC = [false for _ in 1:r])
         else
             row_before = similar(rows_between, 0)
         end
+        
         degradations2 = vcat(degradations2, row_after, rows_between, row_before)
     end
 
@@ -127,9 +130,9 @@ function rand(mvw::MvWienerAR, degradationdata::DegradationData)
         degradations2[degradations2.TYPE .== indicator, "VALUE"] .= values[indicator]
     end
 
-    # degradationdata.degradations.VALUE = reshape(values, :)
+    degradations2 = degradations2[degradations2.TRUC .== true, Not(:TRUC)]
 
-    return DegradationData(maintenances, degradations2[degradations2.TRUC .== true, Not(:TRUC)])
+    return DegradationData(maintenances, leftjoin(degradations, degradations2, on = [:DATE, :TYPE, :NB_MAINTENANCES]))
 end
 
 function rand!(mvw::MvWienerAR, degradationdata::DegradationData)

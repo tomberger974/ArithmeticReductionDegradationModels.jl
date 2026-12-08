@@ -12,18 +12,25 @@ using LinearAlgebra
 indicators = [:ind1, :ind2]
 maintenance_types = ["M", "C"]
 μ = Dict(ind => 1. for ind in indicators)
-Σ = Dict((ind1, ind2) => (ind1 == ind2 ? 1. : 0.) for ind1 in indicators, ind2 in indicators)
+
+c11, c22 = .4, .2
+cor12 = .7
+c12 = cor12 * (sqrt(c11) * sqrt(c22))
+Σ = Dict((:ind1, :ind1) => c11, (:ind2, :ind2) => c22, (:ind1, :ind2) => c12, (:ind2, :ind1) => c12)
+
 ρ = Dict((ind, mt) => ARD.Efficiency(.5, ind == :ind1 ? ARD.ARD1() : ARD.ARDinf()) for ind in indicators, mt in maintenance_types)
+
 mvw = ARD.MvWienerAR(drift = μ, covariances = Σ, efficiencies = ρ)
 
-degradationdata = ARD.DegradationData(mvw; K = 4, N_i = 5, deletion=false, before=true, after = true)
+degradationdata = ARD.DegradationData(mvw; nb_maint = 4, nb_inspec_per_IMI = 5, deletion=false, before=false, after = false)
 deg = degradationdata.degradations
 maint = degradationdata.maintenances
 
-ARD.rand!(mvw, degradationdata)
 filter!(row -> row.DATE ∉ maint.DATE, deg)
-filter!(row -> row.NB_MAINTENANCES != 0 || row.TYPE != :ind1, degradationdata.degradations)
+# filter!(row -> row.NB_MAINTENANCES != 0 || row.TYPE != :ind1, degradationdata.degradations)
+ARD.rand!(mvw, degradationdata)
 
+ARD.time_subdivisions(deg, maint)
 
 ARD.ARDmatrix(degradationdata, mvw)
 ARD.ARDmatrix(degradationdata, mvw)[:ind1]
@@ -41,7 +48,35 @@ ARD.observed_correlation_matrix(degradationdata, mvw)
 inv(ARD.observed_correlation_matrix(degradationdata, mvw))
 ARD.observed_drift(degradationdata, mvw)
 ARD.loglikelihood(degradationdata, mvw)
-fit_mle(degradationdata, mvw)
+
+μ2 = Dict(ind => 1. for ind in indicators)
+
+c112, c222 = 1., 1.
+cor122 = 0.
+c122 = cor122 * (sqrt(c11) * sqrt(c22))
+Σ2 = Dict((:ind1, :ind1) => c112, (:ind2, :ind2) => c222, (:ind1, :ind2) => c122, (:ind2, :ind1) => c122)
+
+ρ2 = Dict((ind, mt) => ARD.Efficiency(.0, ind == :ind1 ? ARD.ARD1() : ARD.ARDinf()) for ind in indicators, mt in maintenance_types)
+
+mvw2 = ARD.MvWienerAR(drift = μ2, covariances = Σ2, efficiencies = ρ2)
+
+ARD.loglikelihood(degradationdata, mvw2)
+fit_mle(degradationdata, mvw2)
+for t in 0.1:.1:1
+    μ2 = Dict(ind => 1. for ind in indicators)
+
+    c112, c222 = .0, 0
+    cor122 = t
+    c122 = cor122 * (sqrt(c11) * sqrt(c22))
+    Σ2 = Dict((:ind1, :ind1) => c112, (:ind2, :ind2) => c222, (:ind1, :ind2) => c122, (:ind2, :ind1) => c122)
+
+    ρ2 = Dict((ind, mt) => ARD.Efficiency(.0, ind == :ind1 ? ARD.ARD1() : ARD.ARDinf()) for ind in indicators, mt in maintenance_types)
+
+    mvw2 = ARD.MvWienerAR(drift = μ2, covariances = Σ2, efficiencies = ρ2)
+
+    println("corr = ", t)
+    println("and loglikelihood = ", ARD.loglikelihood(degradationdata, mvw2))
+end
 
 #ARD1 parameters
 wienerARD∞ = WienerARD∞(["M", "C"], 0., 1., [.5, .5])

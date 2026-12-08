@@ -10,6 +10,8 @@ function tests(true_mvw::MvWienerAR, degradationdata::DegradationData, N::Int64;
         degradationdata_i = rand(true_mvw, degradationdata)
 
         estimations[i] = fit_mle(true_mvw, degradationdata_i)
+    
+        i == 42 ? println(degradationdata_i) : nothing
     end
 
     if show_time

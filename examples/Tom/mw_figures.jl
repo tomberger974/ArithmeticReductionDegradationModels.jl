@@ -1,12 +1,12 @@
+using Pkg
+Pkg.activate(".")
+
 using Latexify
 using CairoMakie
 using DataFrames
 using Distributions
 using Random
 using LinearAlgebra
-
-using Pkg
-Pkg.activate(".")
 
 using Revise
 using ArithmeticReductionDegradationModels
